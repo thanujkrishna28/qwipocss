@@ -1,0 +1,63 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Qwipo Marketplace API",
+    "version": "1.0.0",
+    "description": "Documentation for Products, Search, and Recommendations APIs"
+  },
+  "servers": [
+    { "url": "http://localhost:5000" }
+  ],
+  "paths": {
+    "/api/products": {
+      "get": {
+        "summary": "List products",
+        "parameters": [
+          { "in": "query", "name": "page", "schema": { "type": "integer" } },
+          { "in": "query", "name": "limit", "schema": { "type": "integer" } },
+          { "in": "query", "name": "category", "schema": { "type": "string" } },
+          { "in": "query", "name": "brand", "schema": { "type": "string" } },
+          { "in": "query", "name": "minPrice", "schema": { "type": "number" } },
+          { "in": "query", "name": "maxPrice", "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/search/trending": {
+      "get": {
+        "summary": "Trending search terms",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/placeholder/{w}/{h}": {
+      "get": {
+        "summary": "SVG placeholder image",
+        "parameters": [
+          { "in": "path", "name": "w", "required": true, "schema": { "type": "integer" } },
+          { "in": "path", "name": "h", "required": true, "schema": { "type": "integer" } },
+          { "in": "query", "name": "bg", "schema": { "type": "string" } },
+          { "in": "query", "name": "fg", "schema": { "type": "string" } },
+          { "in": "query", "name": "text", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "SVG" } }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "summary": "Search products (semantic with semantic=true)",
+        "parameters": [
+          { "in": "query", "name": "q", "schema": { "type": "string" } },
+          { "in": "query", "name": "semantic", "schema": { "type": "string", "enum": ["true", "false"] } },
+          { "in": "query", "name": "limit", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/recommendations/feed": {
+      "get": {
+        "summary": "Get combined recommendation feed",
+        "responses": { "200": { "description": "OK" } }
+      }
+    }
+  }
+}
